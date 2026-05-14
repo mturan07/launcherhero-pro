@@ -1,0 +1,6 @@
+@LauncherHero.Pro.WebAPI_HostAddress = http://localhost:5210
+
+GET {{LauncherHero.Pro.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

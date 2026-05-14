@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.26" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Identity\LauncherHero.Pro.Identity.Api\LauncherHero.Pro.Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\LauncherHero.Pro.Identity.Infrastructure\LauncherHero.Pro.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Core\LauncherHero.Pro.Shared\LauncherHero.Pro.Shared.csproj" />
+    <ProjectReference Include="..\..\Core\LauncherHero.Pro.Shared.Infrastructure\LauncherHero.Pro.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

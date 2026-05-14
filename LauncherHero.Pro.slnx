@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/LauncherHero.Pro.Shared.Infrastructure/LauncherHero.Pro.Shared.Infrastructure.csproj" />
+    <Project Path="src/Core/LauncherHero.Pro.Shared/LauncherHero.Pro.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/LauncherHero.Pro.Identity.Api/LauncherHero.Pro.Identity.Api.csproj" />
+    <Project Path="src/Modules/Identity/LauncherHero.Pro.Identity.Application/LauncherHero.Pro.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/LauncherHero.Pro.Identity.Domain/LauncherHero.Pro.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/LauncherHero.Pro.Identity.Infrastructure/LauncherHero.Pro.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/WebAPI/">
+    <Project Path="src/WebAPI/LauncherHero.Pro.WebAPI/LauncherHero.Pro.WebAPI.csproj" />
+  </Folder>
+</Solution>

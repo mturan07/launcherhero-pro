@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5030:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Identity: "Host=postgres;Port=5432;Database=launcherhero_pro;Username=postgres;Password=postgres;Search Path=identity"
+      Jwt__SecretKey: "DEV_ONLY_CHANGE_THIS_IN_PRODUCTION_32CH!!"
+      Jwt__Issuer: "LauncherHero.Pro"
+      Jwt__Audience: "LauncherHero.Pro.Clients"
+      Jwt__AccessTokenExpirationMinutes: "15"
+      Redis__ConnectionString: "redis:6379"
+      Redis__ConnectRetry: "3"
+      Smtp__Host: "mailhog"
+      Smtp__Port: "1025"
+      Smtp__User: "dev"
+      Smtp__Pass: "dev"
+      Smtp__EnableSsl: "false"
+      Smtp__FromDisplayName: "LauncherHero Dev"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: on-failure
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: launcherhero_pro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d launcherhero_pro"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # MailHog: dev SMTP catcher — http://localhost:8025 to see emails
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  postgres_data:

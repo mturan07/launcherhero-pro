@@ -1,0 +1,43 @@
+# Build artifacts
+**/bin/
+**/obj/
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# IDE and editor files
+.vs/
+.vscode/
+**/*.user
+**/*.suo
+**/*.userosscache
+**/*.sln.docstates
+.idea/
+
+# Development-only configuration (never bake secrets into the image)
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Logs generated at runtime
+**/logs/
+
+# Docker files (not needed inside the image)
+Dockerfile
+.dockerignore
+
+# Documentation
+docs/
+
+# Test projects (not deployed)
+**/*.Tests/
+**/*.IntegrationTests/
+**/*.UnitTests/
+
+# NuGet cache
+**/.nuget/
+
+# Temporary files
+**/*.tmp
+**/*.temp

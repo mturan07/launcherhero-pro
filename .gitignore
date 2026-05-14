@@ -1,0 +1,47 @@
+## ── .NET Build Output ────────────────────────────────────────────────────────
+**/bin/
+**/obj/
+
+## ── NuGet ────────────────────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+**/packages/
+# obj/ already covers these, but explicit for clarity
+**/project.assets.json
+**/project.nuget.cache
+**/*.nuget.dgspec.json
+**/*.nuget.props
+**/*.nuget.targets
+
+## ── Visual Studio ────────────────────────────────────────────────────────────
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ── JetBrains Rider ──────────────────────────────────────────────────────────
+.idea/
+*.DotSettings.user
+
+## ── Logs ─────────────────────────────────────────────────────────────────────
+**/logs/
+*.log
+
+## ── Secrets & Local Config ───────────────────────────────────────────────────
+# Keep: appsettings.json, appsettings.Development.json (template values only)
+# Ignore: real environment overrides that may contain secrets
+appsettings.Local.json
+appsettings.Production.json
+appsettings.Staging.json
+.env
+.env.*
+secrets.json
+
+## ── Developer Docs (local only) ─────────────────────────────────────────────
+**/docs/
+
+## ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
